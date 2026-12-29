@@ -1,0 +1,21 @@
+{
+  "best_single": "elastic_net",
+  "bases": [
+    "ridge",
+    "hist_gradient_boosting",
+    "xgboost",
+    "lightgbm"
+  ],
+  "blend_weights_oof": {
+    "ridge": 0.6292694904244727,
+    "hist_gradient_boosting": 6.938893903907228e-18,
+    "xgboost": 0.24204453715087262,
+    "lightgbm": 0.12868597242465477
+  },
+  "stacking_minus_best_single_rmse_usd": -672.4628303164675,
+  "paired_ci95": [
+    -1741.3276816559205,
+    396.40202102298554
+  ],
+  "stacking_wins": false
+}

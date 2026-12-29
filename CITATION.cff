@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+title: "house-price-prediction"
+message: "If you use this software, please cite it as below."
+type: software
+authors:
+  - name: "House Price Prediction contributors"
+repository-code: "https://github.com/Behrokhsalarii/house-price-prediction"
+license: MIT
+version: 1.0.0
+date-released: 2026-12-29
+abstract: >-
+  Leakage-free, reproducible end-to-end house-price prediction on the
+  Ames Housing (Kaggle) dataset, with dollar-denominated CV evaluation,
+  conformal prediction intervals, ablation experiments and a CLI/demo app.
+references:
+  - type: article
+    title: "Ames, Iowa: Alternative to the Boston Housing Data"
+    authors:
+      - family-names: De Cock
+        given-names: Dean
+    year: 2011
+    journal: Journal of Statistics Education
+    volume: 19
+    issue: 3

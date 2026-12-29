@@ -1,0 +1,49 @@
+{
+  "champion": "catboost",
+  "champion_params": {
+    "learning_rate": 0.03,
+    "l2_leaf_reg": 3.0,
+    "iterations": 800,
+    "depth": 4
+  },
+  "seed": 42,
+  "n_jobs": 2,
+  "data_fingerprint": {
+    "path": "/home/user/house-price-prediction/data/train.csv",
+    "sha256": "1e18addf81e5e4d347cc17ee6075bbe4a42b7fa26b9e5b063e8f692a5f929d41",
+    "rows": 1460,
+    "hash_matches_official": true,
+    "shape_matches_official": true
+  },
+  "quick_mode": false,
+  "oof_full_train_metrics": {
+    "rmse_usd": 29807.094080040093,
+    "mae_usd": 14730.892109633809,
+    "median_ae_usd": 9183.189625384672,
+    "rmsle": 0.12513679587762516,
+    "r2_usd": 0.8591259488925529,
+    "mean_signed_error_usd": -1370.5309566073656
+  },
+  "conformal_qhat_log": 0.16876894026325928,
+  "conformal_alpha": 0.1,
+  "versions": {
+    "python": "3.13.18",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "scipy": "1.17.1",
+    "sklearn": "1.6.1",
+    "xgboost": "3.5.0",
+    "lightgbm": "4.7.0",
+    "catboost": "1.2.10",
+    "shap": "0.54.1",
+    "joblib": "1.5.3",
+    "matplotlib": "3.11.2",
+    "PyYAML": "6.0.4"
+  },
+  "runtime_sec": 10.43629865600019,
+  "outlier_rule": {
+    "enabled": true,
+    "grlivarea_gt": 4000,
+    "saleprice_lt": 300000
+  }
+}

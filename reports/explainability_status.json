@@ -1,0 +1,21 @@
+{
+  "permutation_importance": {
+    "status": "ok",
+    "file": "reports/permutation_importance.csv"
+  },
+  "shap": {
+    "status": "ok",
+    "path": "/home/user/house-price-prediction/reports/figures/explain_shap.png",
+    "features": [
+      "LotFrontage",
+      "LotArea",
+      "OverallQual",
+      "OverallCond",
+      "YearBuilt"
+    ]
+  },
+  "partial_dependence": {
+    "status": "ok",
+    "file": "reports/figures/explain_pdp.png"
+  }
+}

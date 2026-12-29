@@ -1,0 +1,9 @@
+rank_test_score,mean_test_score,std_test_score,params
+1,-0.11325544848724811,0.01012583583789208,"{'model__learning_rate': 0.03, 'model__l2_leaf_reg': 3.0, 'model__iterations': 800, 'model__depth': 4}"
+2,-0.11365469382461595,0.010521979480285494,"{'model__learning_rate': 0.03, 'model__l2_leaf_reg': 7.0, 'model__iterations': 1200, 'model__depth': 4}"
+3,-0.11439137383759945,0.011288481615143052,"{'model__learning_rate': 0.015, 'model__l2_leaf_reg': 3.0, 'model__iterations': 1200, 'model__depth': 4}"
+4,-0.116705757852548,0.012957722219440035,"{'model__learning_rate': 0.03, 'model__l2_leaf_reg': 3.0, 'model__iterations': 400, 'model__depth': 6}"
+5,-0.11755437851251051,0.013566170931216443,"{'model__learning_rate': 0.03, 'model__l2_leaf_reg': 7.0, 'model__iterations': 400, 'model__depth': 6}"
+6,-0.11948883145817336,0.01480417449606806,"{'model__learning_rate': 0.03, 'model__l2_leaf_reg': 15.0, 'model__iterations': 800, 'model__depth': 8}"
+7,-0.12649699411686746,0.013529941182699415,"{'model__learning_rate': 0.015, 'model__l2_leaf_reg': 3.0, 'model__iterations': 400, 'model__depth': 4}"
+8,-0.12976885533719784,0.013517713357196016,"{'model__learning_rate': 0.015, 'model__l2_leaf_reg': 7.0, 'model__iterations': 400, 'model__depth': 6}"

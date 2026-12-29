@@ -1,0 +1,12 @@
+{
+  "stage_wall_clock_sec": {
+    "ablations": 132.04274044300007,
+    "tuning": 573.2172923289999,
+    "models": 189.52187562099994,
+    "stacking": 82.96303255400016,
+    "stress": 5.238505523999947,
+    "holdout": 10.598116338999944,
+    "seeds": 7.798319798999955
+  },
+  "note": "Wall-clock per stage in the delivery environment (2 vCPU, 1.9 GB RAM, Python 3.13). Regenerated/merged automatically by experiments.py on re-runs."
+}

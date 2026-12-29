@@ -1,0 +1,68 @@
+{
+  "reason": "E8 outer CV: stacking did not beat best single; simpler model shipped (R8)",
+  "e8": {
+    "best_single": "elastic_net",
+    "bases": [
+      "ridge",
+      "hist_gradient_boosting",
+      "xgboost",
+      "lightgbm"
+    ],
+    "blend_weights_oof": {
+      "ridge": 0.6292694904244727,
+      "hist_gradient_boosting": 6.938893903907228e-18,
+      "xgboost": 0.24204453715087262,
+      "lightgbm": 0.12868597242465477
+    },
+    "stacking_minus_best_single_rmse_usd": -672.4628303164675,
+    "paired_ci95": [
+      -1741.3276816559205,
+      396.40202102298554
+    ],
+    "stacking_wins": false
+  },
+  "champion": "elastic_net",
+  "tuned_params": {
+    "l1_ratio": 0.1,
+    "alpha": 0.003
+  },
+  "stacking_bases": null,
+  "holdout_metrics": {
+    "rmse_usd": 59702.008954312674,
+    "mae_usd": 15164.52380421386,
+    "median_ae_usd": 8996.29789502066,
+    "rmsle": 0.1668562950274758,
+    "r2_usd": 0.20380924382667887,
+    "mean_signed_error_usd": 5219.019770646059
+  },
+  "conformal_qhat_log": 0.16977264643451662,
+  "conformal_alpha": 0.1,
+  "holdout_coverage_at_alpha": 0.9246575342465754,
+  "holdout_mean_interval_width_usd": 61684.993893338724,
+  "dummy_holdout_rmse_usd": 68080.6527535993,
+  "shipped_champion": "catboost",
+  "shipped_selection_rule": {
+    "dev_best": "elastic_net",
+    "tie_threshold_usd": 30562.26263917325,
+    "tied_models": [
+      "catboost",
+      "elastic_net",
+      "hist_gradient_boosting",
+      "lightgbm",
+      "ridge",
+      "xgboost"
+    ],
+    "rule": "best E7 tree-family model within best-model CI"
+  },
+  "shipped_holdout_posthoc_metrics": {
+    "rmse_usd": 34052.605109307115,
+    "mae_usd": 14742.36870851894,
+    "median_ae_usd": 9758.284453098866,
+    "rmsle": 0.15233028335919008,
+    "r2_usd": 0.7409760482329633,
+    "mean_signed_error_usd": 4095.752747174819
+  },
+  "shipped_conformal_qhat_log": 0.17099164686914037,
+  "shipped_holdout_coverage_at_alpha": 0.9041095890410958,
+  "shipped_holdout_mean_interval_width_usd": 61746.1839518323
+}

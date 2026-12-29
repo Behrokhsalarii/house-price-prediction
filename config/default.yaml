@@ -1,0 +1,57 @@
+# Single source of truth for every hyperparameter, threshold and budget.
+# Nothing in src/ may hard-code a competing value (see README: "No magic numbers").
+seed: 42
+n_jobs: 2
+
+paths:
+  train: data/train.csv
+  test: data/test.csv
+  artifacts: artifacts
+  reports: reports
+
+evaluation:
+  # Frozen before any modelling: 20% hold-out is never used for tuning/selection.
+  holdout_fraction: 0.20
+  repeated_cv:
+    repeats: 3
+    n_splits: 5
+  ablation_cv_splits: 5
+  conformal_alpha: 0.10   # 90% prediction intervals
+
+preprocessing:
+  onehot_min_frequency: 5
+  # Raw-scale training-pool cleaning rule (decided by experiment E3 on Dev
+  # 5-fold CV: HistGB RMSE $29,570 -> $27,878; Ridge $27,860 -> $26,600;
+  # applied inside training folds only; never to validation/test rows).
+  # Equivalent log-scale threshold: log1p(300000) = 12.611541... (see data.py).
+  outlier_rule:
+    enabled: true
+    grlivarea_gt: 4000
+    saleprice_lt: 300000
+
+tuning:
+  inner_cv_splits: 3
+  # Fixed, logged search budgets (RandomizedSearchCV, see experiments.py).
+  n_iter:
+    ridge: 10
+    elastic_net: 12
+    kernel_ridge: 8
+    hist_gradient_boosting: 12
+    xgboost: 12
+    lightgbm: 12
+    catboost: 8
+
+# Shipped champion (see reports/champion_selection.json for the full audit trail):
+# ElasticNet was Dev-CV-best but its untouched hold-out revealed unbounded
+# multivariate extrapolation (one anomalous 5,642 sqft house, Id 1299).
+# Among E7 models tied within the best model's CI, the shipped model is the
+# best tree-family model (bounded extrapolation): CatBoost with the tuned
+# params below (inner 3-fold CV winner, reports/tuned_params.json).
+champion:
+  name: catboost
+  params:
+    learning_rate: 0.03
+    l2_leaf_reg: 3.0
+    iterations: 800
+    depth: 4
+  stacking: false

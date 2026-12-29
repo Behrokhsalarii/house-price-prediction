@@ -1,0 +1,9 @@
+{
+  "experiment": "E3",
+  "adopt_outlier_rule": true,
+  "histgb_none_rmse_usd": 29569.51128692981,
+  "histgb_rule_rmse_usd": 27877.87601016239,
+  "ridge_none_rmse_usd": 27860.03108324224,
+  "ridge_rule_rmse_usd": 26599.93955646199,
+  "note": "Rule: GrLivArea>4000 & SalePrice<300000 on RAW scale, training folds only."
+}

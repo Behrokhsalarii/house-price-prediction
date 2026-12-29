@@ -1,0 +1,24 @@
+services:
+  train:
+    build: .
+    volumes:
+      - ./data:/app/data
+      - ./artifacts:/app/artifacts
+    command: ["python", "-m", "house_price.train", "--config", "config/default.yaml"]
+
+  predict:
+    build: .
+    volumes:
+      - ./data:/app/data
+      - ./artifacts:/app/artifacts
+    command: ["python", "-m", "house_price.predict", "--model", "artifacts/model.joblib",
+              "--input", "data/test.csv", "--output", "artifacts/submission.csv"]
+
+  app:
+    build: .
+    volumes:
+      - ./artifacts:/app/artifacts:ro
+    ports:
+      - "8501:8501"
+    command: ["python", "-m", "streamlit", "run", "app/app.py", "--server.address=0.0.0.0"]
+    profiles: ["demo"]

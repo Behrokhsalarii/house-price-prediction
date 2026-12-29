@@ -1,0 +1,9 @@
+rank_test_score,mean_test_score,std_test_score,params
+1,-0.11189042777612195,0.006087467360391066,"{'model__kernel': 'polynomial', 'model__gamma': 0.003, 'model__alpha': 0.1}"
+2,-0.1207651694674206,0.004338047261441841,"{'model__kernel': 'polynomial', 'model__gamma': 0.003, 'model__alpha': 1.0}"
+3,-0.17854158301077158,0.03185872477648098,"{'model__kernel': 'polynomial', 'model__gamma': 0.01, 'model__alpha': 0.3}"
+4,-0.49389965863838686,0.18300613819847422,"{'model__kernel': 'polynomial', 'model__gamma': 0.03, 'model__alpha': 0.3}"
+5,-0.5882744692499822,0.13841500040768306,"{'model__kernel': 'rbf', 'model__gamma': 0.003, 'model__alpha': 0.1}"
+6,-1.0379600146025199,0.21192318486665288,"{'model__kernel': 'rbf', 'model__gamma': 0.003, 'model__alpha': 3.0}"
+7,-1.5428629115461667,0.23868472825558185,"{'model__kernel': 'rbf', 'model__gamma': 0.01, 'model__alpha': 0.3}"
+8,-4.1847915722376285,0.1407379322394984,"{'model__kernel': 'rbf', 'model__gamma': 0.03, 'model__alpha': 1.0}"

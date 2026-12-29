@@ -1,0 +1,64 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "house-price-prediction"
+version = "1.0.0"
+description = "Leakage-free, reproducible end-to-end house-price prediction (Ames Housing / Kaggle) with dollar metrics, conformal intervals and a production-ready CLI."
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+license = { text = "MIT" }
+authors = [{ name = "House Price Prediction contributors" }]
+keywords = ["machine-learning", "regression", "ames-housing", "ml-engineering", "reproducibility"]
+classifiers = [
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "License :: OSI Approved :: MIT License",
+]
+
+dependencies = [
+    "numpy>=1.26,<3.0",
+    "pandas>=2.0,<3.0",
+    "scipy>=1.11",
+    "scikit-learn>=1.4,<1.8",
+    "matplotlib>=3.8",
+    "joblib>=1.3",
+    "PyYAML>=6.0",
+    "xgboost>=2.1,<4.0",
+    "lightgbm>=4.0,<5.0",
+    "catboost>=1.2,<2.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "ruff>=0.5", "reportlab>=4.0"]
+explain = ["shap>=0.44"]
+app = ["streamlit>=1.35"]
+tuning = []
+report = ["reportlab>=4.0"]
+
+[project.scripts]
+house-price-train = "house_price.train:main"
+house-price-predict = "house_price.predict:main"
+house-price-experiments = "house_price.experiments:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B"]
+
+# Report-generator prose strings legitimately exceed 100 cols; all other
+# rules still apply to that file. No other file is exempted.
+[tool.ruff.lint.per-file-ignores]
+"scripts/make_report.py" = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
